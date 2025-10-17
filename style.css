@@ -1,0 +1,252 @@
+/* General Reset */
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #0a0f1f;
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+
+/* Navbar */
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 5%; background: rgba(10,15,31,0.8);
+  position: fixed; width: 100%; top: 0; z-index: 100;
+}
+header .logo {
+  font-size: 1.5rem; font-weight: bold;
+  color: #00e6ff;
+}
+header ul {
+  list-style: none; display: flex; gap: 2rem;
+}
+header ul li a {
+  color: #e0e0e0; transition: 0.3s;
+}
+header ul li a:hover { color: #00e6ff; }
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+  text-align: center;
+  background: linear-gradient(135deg, #0a0f1f, #111a33);
+  padding: 2rem;
+}
+.hero h1 {
+  font-size: 3rem; margin-bottom: 1rem;
+}
+.hero h1 span {
+  background: linear-gradient(90deg, #00e6ff, #7f5af0);
+  background-clip: text;             /* Standard for Firefox */
+  -webkit-background-clip: text;     /* Chrome / Safari */
+  color: transparent;                /* Firefox fallback */
+  -webkit-text-fill-color: transparent; /* Chrome / Safari */
+}
+
+.hero p { margin-bottom: 2rem; font-size: 1.2rem; }
+.cta-buttons .btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  margin: 0 0.5rem;
+  background: linear-gradient(90deg, #00e6ff, #7f5af0);
+  border-radius: 30px; color: white;
+  font-weight: bold; transition: 0.3s;
+}
+.cta-buttons .btn-outline {
+  background: transparent; border: 2px solid #00e6ff; color: #00e6ff;
+}
+.cta-buttons .btn:hover {
+  transform: scale(1.05); box-shadow: 0 0 20px #00e6ff;
+}
+
+/* Services */
+.services {
+  padding: 5rem 10%;
+  text-align: center;
+}
+
+.services h2 span {
+  color: #00e6ff;
+}
+
+.service-cards {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* adjusted size */
+  gap: 2rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card {
+  background: #111a33;
+  padding-top: 2.2rem;
+  padding-bottom: 2.2rem;
+  padding-left: 1rem;
+  padding-right: 1.5rem;
+  border-radius: 15px;
+  transition: 0.4s;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.service-icon {
+  font-size: 2.8rem;
+  color: #00e6ff;
+  margin-bottom: 1rem;
+  transition: transform 0.3s, color 0.3s;
+}
+
+.card:hover .service-icon {
+  transform: scale(1.2);
+  color: #7f5af0;
+}
+
+
+
+/* About */
+.about {
+  position: relative;
+  background: url("https://picsum.photos/1200/800?blur") no-repeat center center/cover;
+  color: white;
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6); /* dark overlay for readability */
+}
+
+.about .overlay {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  background: linear-gradient(to right, #a5f3fc, #f9c5ff);
+  background-clip: text;           /* standard */
+  -webkit-background-clip: text;   /* for Chrome/Safari */
+  color: transparent;              /* fallback for Firefox */
+  -webkit-text-fill-color: transparent; /* for WebKit */
+}
+
+
+.about h2 span {
+  color: #fff; /* fallback for span */
+}
+
+.about-box {
+  background-color: #111a33;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+
+/* Stats */
+.stats {
+  text-align: center; padding: 5rem 10%; background: #111a33;
+}
+.stats h2 span { color: #00e6ff; }
+.stats-grid {
+  margin-top: 3rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+.stat {
+  background: #0a0f1f; padding: 2rem; border-radius: 15px;
+  transition: 0.3s; border: 1px solid transparent;
+}
+.stat:hover {
+  border: 1px solid #7f5af0;
+  box-shadow: 0 0 15px rgba(127,90,240,0.5);
+}
+.stat h3 { font-size: 2rem; color: #00e6ff; }
+
+/* Contact */
+.contact {
+  padding: 5rem 10%; text-align: center;
+}
+.contact h2 span { color: #00e6ff; }
+form {
+  margin-top: 2rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  max-width: 500px; margin-left: auto; margin-right: auto;
+}
+input, textarea {
+  padding: 1rem; border-radius: 10px; border: none;
+  background: #111a33; color: white;
+}
+textarea { min-height: 120px; }
+button.btn {
+  border: none; cursor: pointer;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Footer */
+footer {
+  text-align: center; padding: 1rem; background: #0a0f1f;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+
+/* .tasks {
+  margin: 2rem auto;
+  max-width: 500px;
+  text-align: center;
+  background-color: #111a33;
+}
+
+.tasks input, .tasks button {
+  padding: 0.5rem;
+  margin: 0.3rem;
+  border-radius: 8px;
+  border: none;
+}
+
+.tasks ul {
+  list-style: none;
+  padding: 0;
+}
+
+.tasks li {
+  background: #fff;
+  margin: 0.5rem 0;
+  padding: 0.7rem;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tasks li.done {
+  text-decoration: line-through;
+  background: #d3f9d8;
+}
+
+.tasks button.delete {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+} */
+

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="profilestyle.css">
+</head>
+<body>
+  <header>
+    <div class="logo">CodeTrack</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="profile.html">My Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- User Overview Section -->
+<section class="user-overview">
+  <div class="profile-card">
+    <div class="avatar">
+      <img src="https://i.pravatar.cc/150" alt="User Avatar">
+    </div>
+    <div class="profile-info">
+      <h2>John Doe</h2>
+      <p class="tagline">Consistent Learner | 30-day Streak</p>
+      <div class="stats">
+        <div class="stat">
+          <h3>30</h3>
+          <p>Day Streak</p>
+        </div>
+        <div class="stat">
+          <h3>120 hrs</h3>
+          <p>Total Practice</p>
+        </div>
+        <div class="stat">
+          <h3>245</h3>
+          <p>Problems Solved</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Daily Task Manager -->
+ <div class="task-manager-box">
+<section class="task-manager">
+  <h2>Daily Task Manager</h2>
+
+  <!-- Task Input -->
+  <div class="task-input">
+    <input type="text" id="taskInput" placeholder="Enter your task (e.g., Solve 3 Leetcode problems)">
+    <button onclick="addTask()">Add Task</button>
+  </div>
+
+  <!-- Task List -->
+  <ul id="taskList"></ul>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <p id="progressText">0% Completed</p>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</section>
+ </div>
+
+<script>
+function addTask() {
+  var taskInput = document.getElementById("taskInput");
+  var taskList = document.getElementById("taskList");
+
+  if (!taskInput.value.trim()) {
+    return;
+  }
+
+  var li = document.createElement("li");
+
+  var checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.onchange = updateProgress;
+
+  var label = document.createElement("label");
+  label.textContent = taskInput.value;
+
+  var deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "✖";
+  deleteBtn.onclick = function () {
+    li.remove();
+    updateProgress();
+  };
+
+  li.appendChild(checkbox);
+  li.appendChild(label);
+  li.appendChild(deleteBtn);
+  taskList.appendChild(li);
+
+  taskInput.value = "";
+  updateProgress();
+}
+
+function updateProgress() {
+  var tasks = document.querySelectorAll("#taskList input[type='checkbox']");
+  var completed = document.querySelectorAll("#taskList input[type='checkbox']:checked");
+
+  var percent = tasks.length ? Math.round((completed.length / tasks.length) * 100) : 0;
+
+  document.getElementById("progressFill").style.width = percent + "%";
+  document.getElementById("progressText").textContent = percent + "% Completed";
+}
+</script>
+</body>
+</html>
